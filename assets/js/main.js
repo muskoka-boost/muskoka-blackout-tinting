@@ -49,6 +49,7 @@
 
   // quote form
   const form = $('#quoteForm');
+  if (!form) return;   // service pages link to the form on the homepage
   const status = $('.form__status', form);
   const btn = $('button[type="submit"]', form);
   $('#formTs').value = String(Math.floor(Date.now() / 1000));
