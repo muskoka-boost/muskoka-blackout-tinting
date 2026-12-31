@@ -18,6 +18,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css?v=23">
+  <link rel="stylesheet" href="assets/css/cms-blocks.css?v=4">
+  <style>:root{--cmsb-accent:var(--blue);--cmsb-accent-ink:#04101f;--cmsb-font-head:"Chakra Petch",sans-serif;--cms-banner-top:76px}</style>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
   <script type="application/ld+json">
   {
@@ -84,23 +86,28 @@
     </div>
   </header>
 
+  <div class="cms-banner" data-cms-toggle="banner_on" data-cms-group="Announcement banner" data-cms-label="Show the announcement banner" role="region" aria-label="Announcement" hidden>
+    <p data-cms="banner_text" data-cms-label="Banner message" data-cms-help="Short note that floats at the top of the screen while people scroll, e.g. holiday hours or a promo.">Holiday hours: closed December 24 to 26.</p>
+    <button class="cms-banner__close" type="button" aria-label="Close announcement">&times;</button>
+  </div>
+
   <main id="main">
     <!-- HERO -->
-    <section class="hero">
+    <section class="hero" data-cms-group="Top of page">
       <figure class="hero__media">
-        <picture>
+        <picture data-cms-img="hero_photo" data-cms-label="Main photo" data-cms-help="Wide landscape photo works best (at least 2000px wide).">
           <source media="(max-width: 720px)" srcset="assets/img/hero-truck-mobile.jpg?v=2" width="1372" height="2401">
           <img src="assets/img/hero-truck.jpg?v=2" alt="Braedon's blacked-out Ram 2500 with tinted windows, parked in front of a glass storefront" width="2400" height="1159" fetchpriority="high">
         </picture>
       </figure>
       <div class="hero__shade" aria-hidden="true"></div>
       <div class="wrap hero__content">
-        <p class="eyebrow reveal"><span class="dot"></span> Now booking in Gravenhurst, Ontario</p>
+        <p class="eyebrow reveal"><span class="dot"></span> <span data-cms="hero_eyebrow" data-cms-label="Small line above the headline">Now booking in Gravenhurst, Ontario</span></p>
         <h1 class="hero__title reveal">
-          <span>Black out</span>
-          <span class="hero__title--blue">the glare.</span>
+          <span data-cms="hero_title_1" data-cms-label="Headline (white part)">Black out</span>
+          <span class="hero__title--blue" data-cms="hero_title_2" data-cms-label="Headline (blue part)">the glare.</span>
         </h1>
-        <p class="hero__lead reveal">High-quality, affordable window tint for cars, trucks, SUVs, homes and storefronts. Done by hand at 696 Muskoka Rd. N. by owner Braedon Haigh.</p>
+        <p class="hero__lead reveal" data-cms="hero_lead" data-cms-label="Intro paragraph">High-quality, affordable window tint for cars, trucks, SUVs, homes and storefronts. Done by hand at 696 Muskoka Rd. N. by owner Braedon Haigh.</p>
         <div class="hero__actions reveal">
           <a class="btn" href="#quote">Request a free quote <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
           <a class="btn btn--ghost" href="tel:+17056443980">Call (705) 644-3980</a>
@@ -127,6 +134,13 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
           <div><h3>Clean, pro finish</h3><p>Careful prep and clean edges on every window.</p></div>
         </div>
+      </div>
+    </section>
+
+    <!-- CLIENT CONTENT BLOCKS (Boost CMS) -->
+    <section class="section cmsb-section" id="news" data-cms-group="Sales &amp; announcements">
+      <div class="wrap">
+        <div class="cmsb-zone" data-cms-blocks="main" data-cms-label="Sales, notices &amp; extra content"></div>
       </div>
     </section>
 
@@ -333,16 +347,16 @@
     </section>
 
     <!-- ABOUT -->
-    <section class="section section--dark" id="about">
+    <section class="section section--dark" id="about" data-cms-group="About Braedon">
       <div class="wrap about">
         <figure class="about__img reveal">
-          <img src="assets/img/braedon-flyer.jpg" alt="Braedon Haigh standing beside a white Dodge Charger: Window Tinting by Braedon" loading="lazy">
+          <img data-cms-img="about_photo" data-cms-label="Photo" src="assets/img/braedon-flyer.jpg" alt="Braedon Haigh standing beside a white Dodge Charger: Window Tinting by Braedon" loading="lazy">
         </figure>
         <div class="about__copy reveal">
           <p class="kicker">Owned by Braedon</p>
-          <h2>A local tint shop that's new, local, and owner-run.</h2>
-          <p>Muskoka Blackout Tinting is a new Gravenhurst business started by <b>Braedon Haigh</b>. His goal is simple: give Muskoka drivers tint that looks great and lasts, at a price that makes sense.</p>
-          <p>When you book, Braedon is the one who answers the phone and the one who tints your windows. He works out of Wayne's Tire Discounter on Muskoka Rd. N., so it's easy to find.</p>
+          <h2 data-cms="about_title" data-cms-label="Heading">A local tint shop that's new, local, and owner-run.</h2>
+          <p data-cms="about_p1" data-cms-type="rich" data-cms-label="Paragraph 1">Muskoka Blackout Tinting is a new Gravenhurst business started by <b>Braedon Haigh</b>. His goal is simple: give Muskoka drivers tint that looks great and lasts, at a price that makes sense.</p>
+          <p data-cms="about_p2" data-cms-type="rich" data-cms-label="Paragraph 2">When you book, Braedon is the one who answers the phone and the one who tints your windows. He works out of Wayne's Tire Discounter on Muskoka Rd. N., so it's easy to find.</p>
           <div class="about__sig">
             <img src="assets/img/logo.png" alt="" width="64" height="62" loading="lazy">
             <div><b>Braedon Haigh</b><span>Owner &amp; installer</span></div>
@@ -352,52 +366,52 @@
     </section>
 
     <!-- FAQ -->
-    <section class="section" id="faq">
+    <section class="section" id="faq" data-cms-group="FAQ">
       <div class="wrap faq">
         <div class="section__head reveal">
           <p class="kicker">Questions</p>
           <h2>Good to know.</h2>
-          <p class="muted" style="margin-top:1.2rem">Still have a question? Call or text <a class="link" href="tel:+17056443980">(705) 644-3980</a>.</p>
+          <p class="muted" style="margin-top:1.2rem">Still have a question? Call or text <a class="link" data-cms-link="phone" data-cms-group="Hours &amp; contact" data-cms-label="Phone number link" data-cms-help="Text people see, and the tel: number it dials." href="tel:+17056443980">(705) 644-3980</a>.</p>
         </div>
-        <div class="faq__list">
-          <details class="reveal">
-            <summary>How long does a tint job take?</summary>
-            <p>Most vehicles take a few hours, depending on how many windows and the type of vehicle. You'll get a time estimate with your quote.</p>
+        <div class="faq__list" data-cms-list="faqs" data-cms-label="Questions and answers">
+          <details class="reveal" data-cms-item>
+            <summary data-cms="q" data-cms-label="Question">How long does a tint job take?</summary>
+            <p data-cms="a" data-cms-type="rich" data-cms-label="Answer">Most vehicles take a few hours, depending on how many windows and the type of vehicle. You'll get a time estimate with your quote.</p>
           </details>
-          <details class="reveal">
-            <summary>Why does my new tint look hazy or have small bubbles?</summary>
-            <p>That's normal while the film cures. Water left between the film and the glass dries out over the next few days, and longer in cold Muskoka weather. Keep your windows rolled up for at least a few days and the haze will clear on its own.</p>
+          <details class="reveal" data-cms-item>
+            <summary data-cms="q" data-cms-label="Question">Why does my new tint look hazy or have small bubbles?</summary>
+            <p data-cms="a" data-cms-type="rich" data-cms-label="Answer">That's normal while the film cures. Water left between the film and the glass dries out over the next few days, and longer in cold Muskoka weather. Keep your windows rolled up for at least a few days and the haze will clear on its own.</p>
           </details>
-          <details class="reveal">
-            <summary>How do I clean tinted windows?</summary>
-            <p>Use a soft microfibre cloth and an ammonia-free glass cleaner. Skip scrapers and anything abrasive on the inside of the glass.</p>
+          <details class="reveal" data-cms-item>
+            <summary data-cms="q" data-cms-label="Question">How do I clean tinted windows?</summary>
+            <p data-cms="a" data-cms-type="rich" data-cms-label="Answer">Use a soft microfibre cloth and an ammonia-free glass cleaner. Skip scrapers and anything abrasive on the inside of the glass.</p>
           </details>
-          <details class="reveal">
-            <summary>Is dark tint legal in Ontario?</summary>
-            <p>Ontario has rules about tint on the windshield and front side windows. Braedon will talk through your options before installing, so you get the look you want and know what's allowed.</p>
+          <details class="reveal" data-cms-item>
+            <summary data-cms="q" data-cms-label="Question">Is dark tint legal in Ontario?</summary>
+            <p data-cms="a" data-cms-type="rich" data-cms-label="Answer">Ontario has rules about tint on the windshield and front side windows. Braedon will talk through your options before installing, so you get the look you want and know what's allowed.</p>
           </details>
-          <details class="reveal">
-            <summary>Do you tint homes and businesses?</summary>
-            <p>Yes. Braedon tints residential windows, cottages, storefronts and offices as well as vehicles. Send a few photos or rough measurements through the quote form and he'll get back to you with a price.</p>
+          <details class="reveal" data-cms-item>
+            <summary data-cms="q" data-cms-label="Question">Do you tint homes and businesses?</summary>
+            <p data-cms="a" data-cms-type="rich" data-cms-label="Answer">Yes. Braedon tints residential windows, cottages, storefronts and offices as well as vehicles. Send a few photos or rough measurements through the quote form and he'll get back to you with a price.</p>
           </details>
-          <details class="reveal">
-            <summary>What do the tint percentages mean?</summary>
-            <p>Tint is measured in VLT (visible light transmission), the percentage of light that gets through the glass. A lower number means a darker window: 70% is very light and 5% is limo. Try different shades on the 3D vehicle in the tint builder.</p>
+          <details class="reveal" data-cms-item>
+            <summary data-cms="q" data-cms-label="Question">What do the tint percentages mean?</summary>
+            <p data-cms="a" data-cms-type="rich" data-cms-label="Answer">Tint is measured in VLT (visible light transmission), the percentage of light that gets through the glass. A lower number means a darker window: 70% is very light and 5% is limo. Try different shades on the 3D vehicle in the tint builder.</p>
           </details>
-          <details class="reveal">
-            <summary>What film do you use?</summary>
-            <p>Braedon installs Scorpion window film in two lines. <b>Scorpion Carbon</b> has a clean matte look, good heat rejection and won't interfere with your phone or GPS. <b>Scorpion Nano IR Ceramic</b> is the premium option, built to block the most infrared heat. Not sure which to pick? Ask and he'll walk you through it.</p>
+          <details class="reveal" data-cms-item>
+            <summary data-cms="q" data-cms-label="Question">What film do you use?</summary>
+            <p data-cms="a" data-cms-type="rich" data-cms-label="Answer">Braedon installs Scorpion window film in two lines. <b>Scorpion Carbon</b> has a clean matte look, good heat rejection and won't interfere with your phone or GPS. <b>Scorpion Nano IR Ceramic</b> is the premium option, built to block the most infrared heat. Not sure which to pick? Ask and he'll walk you through it.</p>
           </details>
-          <details class="reveal">
-            <summary>How much does it cost?</summary>
-            <p>Price depends on the vehicle, the number of windows and the film. Send a quick request with your year, make and model, and you'll get a free, no-pressure quote.</p>
+          <details class="reveal" data-cms-item>
+            <summary data-cms="q" data-cms-label="Question">How much does it cost?</summary>
+            <p data-cms="a" data-cms-type="rich" data-cms-label="Answer">Price depends on the vehicle, the number of windows and the film. Send a quick request with your year, make and model, and you'll get a free, no-pressure quote.</p>
           </details>
         </div>
       </div>
     </section>
 
     <!-- VISIT -->
-    <section class="section section--dark" id="visit">
+    <section class="section section--dark" id="visit" data-cms-group="Hours &amp; contact">
       <div class="wrap visit">
         <div class="visit__info reveal">
           <p class="kicker">Find us</p>
@@ -407,15 +421,15 @@
             696 Muskoka Rd. N.<br>
             Gravenhurst, ON&nbsp; P1P 1E7
           </address>
-          <ul class="hours" aria-label="Hours">
-            <li><span>Monday – Friday</span><b>8:00 am – 5:00 pm</b></li>
-            <li><span>Saturday – Sunday</span><b>Closed</b></li>
+          <ul class="hours" aria-label="Hours" data-cms-list="hours" data-cms-label="Opening hours">
+            <li data-cms-item><span data-cms="days" data-cms-label="Days">Monday – Friday</span><b data-cms="time" data-cms-label="Hours">8:00 am – 5:00 pm</b></li>
+            <li data-cms-item><span data-cms="days" data-cms-label="Days">Saturday – Sunday</span><b data-cms="time" data-cms-label="Hours">Closed</b></li>
           </ul>
-          <p class="fine">Tinting is by appointment. Call or send a quote request to book a time.</p>
+          <p class="fine" data-cms="visit_note" data-cms-label="Note under the hours">Tinting is by appointment. Call or send a quote request to book a time.</p>
           <div class="visit__links">
             <a class="btn btn--ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=696+Muskoka+Rd+N,+Gravenhurst,+ON+P1P+1E7" target="_blank" rel="noopener">Get directions</a>
             <a class="link" href="tel:+17056443980">(705) 644-3980</a>
-            <a class="link" href="mailto:braedon@muskokablackouttinting.com">braedon@muskokablackouttinting.com</a>
+            <a class="link" data-cms-link="email" data-cms-label="Email link" href="mailto:braedon@muskokablackouttinting.com">braedon@muskokablackouttinting.com</a>
           </div>
         </div>
         <div class="visit__map reveal">
@@ -518,5 +532,6 @@
 
   <script src="assets/js/main.js?v=7" defer></script>
   <script src="assets/js/estimator.js?v=11" defer></script>
+  <script src="assets/js/cms-site.js?v=1" defer></script>
 </body>
 </html>
