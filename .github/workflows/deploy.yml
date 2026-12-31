@@ -1,0 +1,47 @@
+name: Deploy to cPanel (FTP)
+
+# push to main  -> bring the owner's live CMS edits into git, then upload changes
+# every night   -> back up the owner's edits into git (uploads nothing)
+# Run workflow  -> dry-run, deploy, pull-only, or adopt-live (see README)
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 7 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: What to do
+        type: choice
+        options: [dry-run, deploy, pull-only, adopt-live]
+        default: dry-run
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # commits the owner's edits back to the repo
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Sync and upload
+        env:
+          FTP_HOST: ${{ vars.FTP_HOST }}
+          FTP_DIR: ${{ vars.FTP_DIR || 'public_html' }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          MODE: ${{ github.event_name == 'schedule' && 'pull-only' || inputs.mode || 'deploy' }}
+        run: |
+          case "$MODE" in
+            deploy)     python3 tools/deploy.py --push ;;
+            pull-only)  python3 tools/deploy.py --pull-only --push ;;
+            adopt-live) python3 tools/deploy.py --adopt --push ;;
+            *)          python3 tools/deploy.py --dry-run ;;
+          esac

@@ -1,0 +1,6 @@
+__pycache__/
+.deploy-merge/
+.env
+
+# Boost CMS lives only on the server
+/admin/

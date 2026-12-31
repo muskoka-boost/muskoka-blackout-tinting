@@ -2,15 +2,28 @@
 
 Static one-page site with a PHP quote form for Muskoka Blackout Tinting (Braedon Haigh), 696 Muskoka Rd. N., Gravenhurst, ON.
 
-- **Staging:** GitHub Pages. PHP doesn't run there, so the form shows a "preview site" notice.
-- **Production:** cPanel hosting. Upload all files to `public_html`.
+- **Live site:** https://muskokablackouttinting.ca (cPanel). Pushing to `main` deploys it over FTPS.
+- **Client editor:** Boost CMS at `/admin`. It lives only on the server, not in this repo.
 
-## Going live on cPanel
-1. Upload everything (including `.htaccess`) to `public_html` for muskokablackouttinting domain.
-2. Edit `config.php` and set `MAIL_FROM` to a real address on the **secondary domain** hosted on the same cPanel account (for example `noreply@secondary-domain.ca`). Create that address in cPanel > Email Accounts.
-3. In cPanel > Email Deliverability, make sure SPF and DKIM are valid for the secondary domain so Microsoft 365 doesn't junk the messages.
-4. Submit a test quote and check braedon@muskokablackouttinting.com, including the Junk folder.
-5. Once SSL is active, uncomment the HTTPS redirect in `.htaccess`.
+## Deploying
+`.github/workflows/deploy.yml` runs `tools/deploy.py`:
+
+- **Push to `main`:** brings the client's live edits into git, then uploads only what changed. If the client and GitHub changed the same part of a page, it stops and uploads nothing.
+- **Every night:** saves the client's live edits into git.
+- **Actions > Deploy to cPanel (FTP) > Run workflow:** `dry-run`, `deploy`, `pull-only`, or `adopt-live` (use the live version of any file the deploy has no record of).
+
+Always `git pull` before editing, because the deploy commits the client's edits here.
+
+Settings (Settings > Secrets and variables > Actions):
+
+| Name | Type | Value |
+|---|---|---|
+| `FTP_USER` | secret | cPanel FTP account |
+| `FTP_PASSWORD` | secret | its password |
+| `FTP_HOST` | variable | server name on the FTP certificate |
+| `FTP_DIR` | variable | optional, default `public_html`; use `.` if the FTP account opens in the web root |
+
+Never deployed: `config.php` (edit the form's mail settings on the server), `admin/`, `tools/`, `.github/` and this README.
 
 Requires PHP 7.4+ with `mail()` enabled (cPanel default).
 
